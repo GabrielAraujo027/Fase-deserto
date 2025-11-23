@@ -4,7 +4,6 @@ public class Player : MonoBehaviour
 {
     private Animator animator;
     Rigidbody _Rigidbody;
-    // PlayerMovement movement;
     Transform camera;
 
 
@@ -15,7 +14,6 @@ public class Player : MonoBehaviour
         set
         {
             _speed = value;
-            //movement.baseSpeed = _speed;
         }
     }
 
@@ -23,7 +21,6 @@ public class Player : MonoBehaviour
     private void Awake()
     {
         _Rigidbody = GetComponent<Rigidbody>();
-        //movement = GetComponent<PlayerMovement>();
     }
 
     // Start is called before the first frame update
