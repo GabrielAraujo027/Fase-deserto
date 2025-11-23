@@ -14,6 +14,17 @@ public class PlayerInteract : MonoBehaviour
         StartCoroutine(InteractablesUpdate());
     }
 
+    private void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.F))
+        {
+            if (selectedInteractable != null)
+            {
+                selectedInteractable.Interact();
+            }
+        }
+    }
+
     public IEnumerator InteractablesUpdate()
     {
         while (true)
@@ -23,10 +34,15 @@ public class PlayerInteract : MonoBehaviour
         }
     }
 
+
     public void CheckSelected()
     {
+        //Debug.Log("checking for selected");
+
         if (interactables.Count == 0)
             return;
+
+        //Debug.Log("interactables not empty");
 
         foreach (Interactable interactable in interactables)
         {
@@ -41,6 +57,9 @@ public class PlayerInteract : MonoBehaviour
 
             if (newDist < selectedDistance)
             {
+                selectedInteractable.isSelected = false;
+                interactable.isSelected = true;
+
                 selectedInteractable = interactable;
                 selectedDistance = newDist;
             }
@@ -56,6 +75,10 @@ public class PlayerInteract : MonoBehaviour
     {
         if (interactables.Contains(interactable))
         {
+            if (selectedInteractable == interactable)
+            {
+                selectedInteractable.isSelected = false;
+            }
             interactables.Remove(interactable);
         }
     }

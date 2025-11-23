@@ -14,7 +14,9 @@ public abstract class Interactable : MonoBehaviour
             return _isSelected;
         }
         set
-        {   
+        {
+
+            Debug.Log("selecionado = " + value);
             _isSelected = value;
             textLabel.SetActive(value);
         }
@@ -22,15 +24,20 @@ public abstract class Interactable : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.TryGetComponent<PlayerInteract>(out PlayerInteract playerInteract))
+        var parent = other.transform.parent;
+    
+        if (parent.TryGetComponent<PlayerInteract>(out PlayerInteract playerInteract))
         {
+
+            Debug.Log("jogador entrou");
             playerInteract.AddInteractable(this);
         }
     }
 
     private void OnTriggerExit(Collider other)
     {
-        if (other.TryGetComponent<PlayerInteract>(out PlayerInteract playerInteract))
+        var parent = other.transform.parent;
+        if (parent.TryGetComponent<PlayerInteract>(out PlayerInteract playerInteract))
         {
             playerInteract.RemoveInteractable(this);
         }
