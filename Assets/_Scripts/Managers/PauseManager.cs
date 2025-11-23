@@ -35,7 +35,7 @@ public class PauseManager : Singleton<PauseManager>
 
     private void Update()
     {
-        if (Input.GetButtonDown("Cancel"))
+        if (Input.GetKeyDown(KeyCode.Escape))
         {
             if (!isGamePaused)
             {
