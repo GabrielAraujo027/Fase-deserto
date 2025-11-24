@@ -196,12 +196,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 482ce4394887dee43a22ce4e6c9a037b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  moveSpeed: 4
+  moveSpeed: 7
   orientation: {fileID: 267142848}
   groundDrag: 5
   jumpForce: 10
   jumpCooldown: 0.25
   airMultiplier: 0.4
+  maxJumps: 1
   jumpKey: 32
   playerHeight: 2
   whatIsGround:
@@ -341,7 +342,6 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: -1388485733357891733, guid: 6c62235a87e599f41a81a09437e72c6c, type: 3}
   m_Mesh: {fileID: -1388485733357891733, guid: 6c62235a87e599f41a81a09437e72c6c, type: 3}
 --- !u!23 &165016663
 MeshRenderer:
@@ -974,6 +974,8 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 627358812}
+  - {fileID: 1857244427}
+  - {fileID: 1931706708}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1171972989

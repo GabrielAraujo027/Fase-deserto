@@ -13,6 +13,8 @@ public class PlayerMovement : MonoBehaviour
     public float jumpForce;
     public float jumpCooldown;
     public float airMultiplier;
+    public int maxJumps;  
+    private int currentJumps;
     bool readyToJump = true;
 
     [Header("Keybinds")]
@@ -34,16 +36,22 @@ public class PlayerMovement : MonoBehaviour
     {
         rigidbody = GetComponent<Rigidbody>();
         rigidbody.freezeRotation = true;
+        currentJumps = maxJumps;
     }
     private void Update()
     {
         grounded = Physics.Raycast(transform.position, Vector3.down, playerHeight * 0.5f + 0.2f, whatIsGround);
-        Debug.DrawRay(transform.position, new Vector3 (0, - playerHeight * 0.5f - 0.2f, 0), Color.red);
         MyInput();
+        SpeedControl();
 
-        if(grounded)
+        if (grounded)
         {
             rigidbody.drag = groundDrag;
+            if(readyToJump)
+            {
+                currentJumps = maxJumps;
+            }
+
         }
         else
         {
@@ -60,10 +68,10 @@ public class PlayerMovement : MonoBehaviour
         horizontalInput = Input.GetAxis("Horizontal");
         verticalInput = Input.GetAxis("Vertical");
 
-        if(Input.GetKey(jumpKey) && readyToJump && grounded)
+        if (Input.GetKeyDown(jumpKey) && readyToJump && currentJumps > 0)
         {
+            Jump(); 
             readyToJump = false;
-            Jump();
             Invoke(nameof(ResetJump), jumpCooldown);
         }
     }
@@ -82,7 +90,9 @@ public class PlayerMovement : MonoBehaviour
 
     private void Jump()
     {
-        rigidbody.velocity = new Vector3(rigidbody.velocity.x, 0f, rigidbody.velocity.y);
+        currentJumps--;
+
+        rigidbody.velocity = new Vector3(rigidbody.velocity.x, 0f, rigidbody.velocity.z);
 
         rigidbody.AddForce(transform.up * jumpForce, ForceMode.Impulse);
     }
@@ -90,5 +100,16 @@ public class PlayerMovement : MonoBehaviour
     private void ResetJump()
     {
         readyToJump = true;
+    }
+
+    private void SpeedControl()
+    {
+        Vector3 flatVel = new Vector3(rigidbody.velocity.x, 0f ,rigidbody.velocity.z);
+
+        if(flatVel.magnitude > moveSpeed)
+        {
+            Vector3 limitedVel = flatVel.normalized * moveSpeed;
+            rigidbody.velocity = new Vector3(limitedVel.x, rigidbody.velocity.y, limitedVel.z);
+        }
     }
 }
