@@ -1868,6 +1868,7 @@ GameObject:
   - component: {fileID: 5139750974550437509}
   - component: {fileID: 3683895008972085612}
   - component: {fileID: 8118976309963309734}
+  - component: {fileID: 5371697670114166399}
   m_Layer: 0
   m_Name: Jogador2
   m_TagString: Player
@@ -1944,3 +1945,15 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 64
   animator: {fileID: 461671273149423169}
+--- !u!114 &5371697670114166399
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9168633217509108618}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3981e30a0e007ec4cb89d5abc2056752, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

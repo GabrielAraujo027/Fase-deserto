@@ -88,7 +88,7 @@ public class PlayerMovement : MonoBehaviour
     private void MovePlayer()
     {
         //calcular direcao do movimento
-        moveDirection = orientation.forward * verticalInput + orientation.right * horizontalInput;
+        moveDirection = (orientation.forward * verticalInput + orientation.right * horizontalInput).normalized;
 
         if (grounded)
             rigidbody.AddForce(moveDirection * moveSpeed * 10f, ForceMode.Force);
