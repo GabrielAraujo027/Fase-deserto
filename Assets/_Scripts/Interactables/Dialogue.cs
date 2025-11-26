@@ -10,9 +10,9 @@ public class Dialogue : Interactable
     
     
 
-    public override void Interact()
+    public override void Interact(PlayerInteract player)
     {
-        Debug.Log(dialogueLines[0]);
+        DialogueManager.Instance.StartDialogue(dialogueLines[0]);
     }
 
 
