@@ -6,7 +6,7 @@ public class PlayerInteract : MonoBehaviour
 {
     List<Interactable> interactables = new List<Interactable>();
     Interactable selectedInteractable = null;
-    float selectedDistance = 0f;
+    float selectedDistance = float.MaxValue;
 
 
     private void Start()
@@ -20,7 +20,7 @@ public class PlayerInteract : MonoBehaviour
         {
             if (selectedInteractable != null)
             {
-                selectedInteractable.Interact();
+                selectedInteractable.Interact(this);
             }
         }
     }
@@ -37,7 +37,7 @@ public class PlayerInteract : MonoBehaviour
 
     public void CheckSelected()
     {
-        //Debug.Log("checking for selected");
+        Debug.Log("checking for selected");
 
         if (interactables.Count == 0)
             return;
@@ -54,6 +54,10 @@ public class PlayerInteract : MonoBehaviour
             }
 
             float newDist = Vector3.Distance(interactable.transform.position, transform.position);
+            selectedDistance = Vector3.Distance(selectedInteractable.transform.position, transform.position);
+
+            //Debug.Log(newDist + interactable.name + "   <<<<<   " + selectedInteractable.name + selectedDistance + "  === " + (newDist < selectedDistance));
+
 
             if (newDist < selectedDistance)
             {
@@ -75,11 +79,18 @@ public class PlayerInteract : MonoBehaviour
     {
         if (interactables.Contains(interactable))
         {
-            if (selectedInteractable == interactable)
+            if (selectedInteractable != null)
             {
-                selectedInteractable.isSelected = false;
+                if (selectedInteractable.Equals(interactable))
+                {
+                    selectedInteractable.isSelected = false;
+                    selectedInteractable = null;
+                    selectedDistance = float.MaxValue;
+                }
             }
+
             interactables.Remove(interactable);
+            CheckSelected();
         }
     }
 }

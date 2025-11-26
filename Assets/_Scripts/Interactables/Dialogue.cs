@@ -5,14 +5,16 @@ using UnityEngine;
 public class Dialogue : Interactable
 {
     [SerializeField] private string[] dialogueLines;
-
-    [SerializeField] private float characterTime;
     
-    
-
-    public override void Interact()
+    public override void Interact(PlayerInteract player)
     {
-        Debug.Log(dialogueLines[0]);
+        if (dialogueLines.Length < 1)
+        {
+            return;
+        }
+
+
+        DialogueManager.Instance.StartDialogue(dialogueLines[Random.Range(0, dialogueLines.Length)]);
     }
 
 
