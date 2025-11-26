@@ -6,7 +6,7 @@ public class MoveOnPuzzleComplete : MonoBehaviour
 {
     [SerializeField] RunePuzzle runePuzzle;
 
-    [SerializeField] GameObject activateGameObject;
+    [SerializeField] GameObject activateGameObject = null;
     [SerializeField] Transform finalPosition;
     [SerializeField] float duration = 2.0f;
 
@@ -14,7 +14,8 @@ public class MoveOnPuzzleComplete : MonoBehaviour
     void Start()
     {
         runePuzzle.onPuzzleCompleteEvent.AddListener(OnPuzzleComplete);
-        activateGameObject.SetActive(false);
+        if (activateGameObject != null)
+            activateGameObject.SetActive(false);
     }
 
     private void OnPuzzleComplete()
@@ -38,6 +39,7 @@ public class MoveOnPuzzleComplete : MonoBehaviour
         }
 
         transform.position = endPosition;
-        activateGameObject.SetActive(true);
+        if (activateGameObject != null)
+            activateGameObject.SetActive(true);
     }
 }
