@@ -37,7 +37,7 @@ public class PlayerInteract : MonoBehaviour
 
     public void CheckSelected()
     {
-        Debug.Log("checking for selected");
+        //Debug.Log("checking for selected");
 
         if (interactables.Count == 0)
             return;

@@ -16,7 +16,7 @@ public abstract class Interactable : MonoBehaviour
         set
         {
 
-            Debug.Log("selecionado = " + value);
+            //Debug.Log("selecionado = " + value);
             _isSelected = value;
             textLabel.SetActive(value);
         }
@@ -29,7 +29,7 @@ public abstract class Interactable : MonoBehaviour
         if (parent.TryGetComponent<PlayerInteract>(out PlayerInteract playerInteract))
         {
 
-            Debug.Log("jogador entrou");
+            //Debug.Log("jogador entrou");
             playerInteract.AddInteractable(this);
         }
     }

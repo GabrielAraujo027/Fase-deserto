@@ -6,6 +6,8 @@ public class NpcBehaviour : MonoBehaviour
 {
     [SerializeField] Transform targetLocationsContainer;
 
+    [SerializeField] Animator animator;
+
     [SerializeField] float speed = 4f;
 
     private int targetLocationIndex = 0;
@@ -14,7 +16,7 @@ public class NpcBehaviour : MonoBehaviour
     private bool isTalking = false;
     private bool isWaiting = false;
 
-    private float waitingTime = 1f;
+    private float waitingTime = 2f;
 
     private Rigidbody rigidbody;
 
@@ -36,8 +38,13 @@ public class NpcBehaviour : MonoBehaviour
     private void FixedUpdate()
     {
         if (isWaiting)
+        {
+            animator.SetFloat("Speed", 0f);
+            rigidbody.velocity = Vector3.zero;
             return;
+        }
 
+        animator.SetFloat("Speed", 1.5f);
         // move para o alvo
         targetLocation.y = transform.position.y;
         Vector3 direction = (targetLocation - transform.position).normalized;

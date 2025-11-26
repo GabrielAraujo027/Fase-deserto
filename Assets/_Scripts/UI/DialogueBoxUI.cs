@@ -28,7 +28,7 @@ public class DialogueBoxUI : MonoBehaviour
         letterIndex = 0;
         textLabel.text = "";
 
-        Debug.Log(text);
+        //Debug.Log(text);
 
         while (letterIndex < text.Length)
         {
