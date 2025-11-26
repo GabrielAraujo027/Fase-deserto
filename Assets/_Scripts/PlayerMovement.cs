@@ -44,12 +44,12 @@ public class PlayerMovement : MonoBehaviour
     private void OnDrawGizmos()
     {
         Gizmos.color = Color.red;
-        Gizmos.DrawRay(transform.position, new Vector3(0, 0.2f, 0));
+        Gizmos.DrawRay(transform.position, new Vector3(0, -0.2f, 0));
     }
     private void Update()
     {
-        grounded = Physics.Raycast(transform.position, Vector3.down,0.2f, whatIsGround);
-        Debug.DrawRay(transform.position, new Vector3(0,0.2f, 0), Color.red);
+        grounded = Physics.Raycast(transform.position, Vector3.down, 0.2f, whatIsGround);
+        animator.SetBool("isGrounded", grounded);
         MyInput();
         SpeedControl();
 
@@ -64,7 +64,7 @@ public class PlayerMovement : MonoBehaviour
         }
         else
         {
-            rigidbody.drag = 0;
+            rigidbody.drag = groundDrag/2;
         }
     }
 
@@ -95,6 +95,16 @@ public class PlayerMovement : MonoBehaviour
 
         else if (!grounded)
             rigidbody.AddForce(moveDirection * moveSpeed * 10f * airMultiplier, ForceMode.Force);
+
+        if(moveDirection == Vector3.zero)
+        {
+            rigidbody.velocity = new Vector3(0, rigidbody.velocity.y, 0);
+            animator.SetFloat("MoveSpeed", 0);
+
+            return;
+        }
+
+        animator.SetFloat("MoveSpeed", 1);
     }
 
     private void Jump()
