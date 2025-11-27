@@ -1,4 +1,5 @@
 using Unity.VisualScripting;
+using System.Collections;
 using UnityEngine;
 
 public class PlayerMovement : MonoBehaviour
@@ -16,8 +17,16 @@ public class PlayerMovement : MonoBehaviour
     private int currentJumps;
     bool readyToJump = true;
 
+    [Header("Dash")]
+    public float dashForce = 10f;
+    public float dashDuration = 0.10f;
+    public float dashCooldown = 2;
+    private bool canDash = true;
+    private bool isDashing = false;
+
     [Header("Keybinds")]
     public KeyCode jumpKey = KeyCode.Space;
+    public KeyCode dashKey = KeyCode.LeftShift;
 
     [Header("Gournd Check")]
     public float playerHeight;
@@ -52,6 +61,10 @@ public class PlayerMovement : MonoBehaviour
         animator.SetBool("isGrounded", grounded);
         MyInput();
         SpeedControl();
+        if(isDashing)
+        {
+            animator.SetFloat("MoveSpeed", 5);
+        }
 
         if (grounded)
         {
@@ -64,7 +77,7 @@ public class PlayerMovement : MonoBehaviour
         }
         else
         {
-            rigidbody.drag = groundDrag/2;
+            rigidbody.drag = groundDrag / 2;
         }
     }
 
@@ -77,16 +90,28 @@ public class PlayerMovement : MonoBehaviour
         horizontalInput = Input.GetAxis("Horizontal");
         verticalInput = Input.GetAxis("Vertical");
 
+        // pulo
         if (Input.GetKeyDown(jumpKey) && readyToJump && currentJumps > 0)
         {
             Jump();
             readyToJump = false;
             Invoke(nameof(ResetJump), jumpCooldown);
         }
+
+        // dash
+        if (Input.GetKeyDown(dashKey) && canDash && !isDashing)
+        {
+            Vector3 inputDir = (orientation.forward * verticalInput + orientation.right * horizontalInput).normalized;
+            Vector3 dashDir = inputDir.magnitude > 0.1f ? inputDir : orientation.forward;
+            StartCoroutine(Dash(dashDir));
+        }
     }
 
     private void MovePlayer()
     {
+        // daca estiver dashando não aplique movimento normal
+        if (isDashing) return;
+
         //calcular direcao do movimento
         moveDirection = (orientation.forward * verticalInput + orientation.right * horizontalInput).normalized;
 
@@ -96,7 +121,7 @@ public class PlayerMovement : MonoBehaviour
         else if (!grounded)
             rigidbody.AddForce(moveDirection * moveSpeed * 10f * airMultiplier, ForceMode.Force);
 
-        if(moveDirection == Vector3.zero)
+        if (moveDirection == Vector3.zero)
         {
             rigidbody.velocity = new Vector3(0, rigidbody.velocity.y, 0);
             animator.SetFloat("MoveSpeed", 0);
@@ -130,5 +155,42 @@ public class PlayerMovement : MonoBehaviour
             Vector3 limitedVel = flatVel.normalized * moveSpeed;
             rigidbody.velocity = new Vector3(limitedVel.x, rigidbody.velocity.y, limitedVel.z);
         }
+    }
+
+    private IEnumerator Dash(Vector3 direction)
+    {
+        canDash = false;
+        isDashing = true;
+
+        // guarda estado anterior
+        float originalDrag = rigidbody.drag;
+        bool originalUseGravity = rigidbody.useGravity;
+        float savedY = rigidbody.velocity.y;
+
+        // desliga gravidade pra dash ficar "limpo"
+        rigidbody.useGravity = false;
+        rigidbody.drag = 0f;
+
+        // aplica dash (mantendo componente Y)
+        Vector3 dashVel = new Vector3(direction.x, 0f, direction.z).normalized * dashForce;
+        rigidbody.velocity = new Vector3(dashVel.x, savedY, dashVel.z);
+
+        float endTime = Time.time + dashDuration;
+        while (Time.time < endTime)
+        {
+            // garante velocidade constante enquanto dashar
+            Vector3 v = rigidbody.velocity;
+            rigidbody.velocity = new Vector3(dashVel.x, v.y, dashVel.z);
+            yield return null;
+        }
+
+        // restaura estado
+        rigidbody.useGravity = originalUseGravity;
+        rigidbody.drag = originalDrag;
+        isDashing = false;
+
+        // pequeno delay antes do cooldown começar a contar (já contamos na espera abaixo)
+        yield return new WaitForSeconds(dashCooldown);
+        canDash = true;
     }
 }
