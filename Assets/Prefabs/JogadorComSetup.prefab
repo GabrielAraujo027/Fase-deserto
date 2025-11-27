@@ -25,7 +25,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1896239646780426850}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.10035096, y: 0, z: 0, w: 0.99495214}
+  m_LocalRotation: {x: 0.10035069, y: 0, z: 0, w: 0.99495214}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -420,7 +420,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4900804788809815087}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.13505946, y: 0, z: 0, w: 0.9908375}
+  m_LocalRotation: {x: 0.13505922, y: 0, z: 0, w: 0.9908376}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -5333,8 +5333,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6564535984691806288}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.21324198, y: 1.8783302e-16, z: -4.0996835e-17, w: 0.9769994}
-  m_LocalPosition: {x: -30.61, y: 7.66, z: -46.46}
+  m_LocalRotation: {x: 0.2485907, y: -0.000000014433395, z: 0.0000000037042904, w: 0.9686086}
+  m_LocalPosition: {x: -30.610016, y: 7.66, z: -46.45999}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -5411,7 +5411,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 72ece51f2901e7445ab60da3685d6b5f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_ShowDebugText: 1
+  m_ShowDebugText: 0
   m_ShowCameraFrustum: 1
   m_IgnoreTimeScale: 0
   m_WorldUpOverride: {fileID: 0}
@@ -5729,7 +5729,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8344692525013475103}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.06585744, y: 0, z: 0, w: 0.9978291}
+  m_LocalRotation: {x: 0.06585719, y: 0, z: 0, w: 0.9978291}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -5851,6 +5851,10 @@ PrefabInstance:
       propertyPath: m_LocalRotation.z
       value: 0.0000000037042904
       objectReference: {fileID: 0}
+    - target: {fileID: 4821501010805837399, guid: 5cfa817d1b147d9408b5a12cb6ab9f62, type: 3}
+      propertyPath: m_TagString
+      value: Player
+      objectReference: {fileID: 0}
     - target: {fileID: 5139750974550437509, guid: 5cfa817d1b147d9408b5a12cb6ab9f62, type: 3}
       propertyPath: m_LocalPosition.x
       value: -30.61
@@ -5929,7 +5933,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9168633217509108618, guid: 5cfa817d1b147d9408b5a12cb6ab9f62, type: 3}
       propertyPath: m_Name
-      value: Jogador2
+      value: Jogador
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
