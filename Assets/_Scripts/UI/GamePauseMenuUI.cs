@@ -21,6 +21,7 @@ public class GamePauseMenuUI : MonoBehaviour
 
     private void Start()
     {
+
         pauseManager = PauseManager.Instance;
 
         resumeButton.onClick.AddListener(OnReturnButtonClick);
@@ -30,6 +31,8 @@ public class GamePauseMenuUI : MonoBehaviour
 
     private void OnEnable()
     {
+        
+
         mainPauseMenu.SetActive(true);
         configMenu.SetActive(false);
     }

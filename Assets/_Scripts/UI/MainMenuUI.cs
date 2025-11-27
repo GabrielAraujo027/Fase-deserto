@@ -17,6 +17,9 @@ public class MainMenuUI : MonoBehaviour
 
     private void Start()
     {
+        Cursor.lockState = CursorLockMode.Confined;
+        Cursor.visible = true;
+
         playButton.onClick.AddListener(OnPlayButtonClick);
         configButton.onClick.AddListener(OnConfigButtonClick);
         quitButton.onClick.AddListener(OnQuitButtonClick);
