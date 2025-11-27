@@ -1013,6 +1013,14 @@ PrefabInstance:
       value: "Eu ouvi falar de um antigo artefato escondido nessa vila. \xC9 por
         isso que vim para aqui!"
       objectReference: {fileID: 0}
+    - target: {fileID: 956892653354290638, guid: 8e5426f31220e5d49a78a2c951829cf1, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 9.42
+      objectReference: {fileID: 0}
+    - target: {fileID: 1986265022216974061, guid: 8e5426f31220e5d49a78a2c951829cf1, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5073713782977828226, guid: 8e5426f31220e5d49a78a2c951829cf1, type: 3}
       propertyPath: m_LocalPosition.x
       value: -23.96
@@ -1057,6 +1065,14 @@ PrefabInstance:
       propertyPath: targetLocationsContainer
       value: 
       objectReference: {fileID: 430201521}
+    - target: {fileID: 7961439258198472110, guid: 8e5426f31220e5d49a78a2c951829cf1, type: 3}
+      propertyPath: m_fontSize
+      value: 18
+      objectReference: {fileID: 0}
+    - target: {fileID: 7961439258198472110, guid: 8e5426f31220e5d49a78a2c951829cf1, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 18
+      objectReference: {fileID: 0}
     - target: {fileID: 8262932823816721777, guid: 8e5426f31220e5d49a78a2c951829cf1, type: 3}
       propertyPath: m_Name
       value: Npc (1)
@@ -1064,7 +1080,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1986265022216974061, guid: 8e5426f31220e5d49a78a2c951829cf1, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
   m_SourcePrefab: {fileID: 100100000, guid: 8e5426f31220e5d49a78a2c951829cf1, type: 3}
 --- !u!4 &139624453 stripped
 Transform:
@@ -2581,6 +2600,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: JogadorComSetup
       objectReference: {fileID: 0}
+    - target: {fileID: 3291392038991425940, guid: b56030b2efa3e3645a59c1f51a94381e, type: 3}
+      propertyPath: m_ShowDebugText
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3291392038991425940, guid: b56030b2efa3e3645a59c1f51a94381e, type: 3}
+      propertyPath: m_DefaultBlend.m_Time
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3291392038991425940, guid: b56030b2efa3e3645a59c1f51a94381e, type: 3}
+      propertyPath: m_DefaultBlend.m_Style
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3313039732835805827, guid: b56030b2efa3e3645a59c1f51a94381e, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -2673,6 +2704,42 @@ PrefabInstance:
       propertyPath: m_LocalRotation.x
       value: 0.23824304
       objectReference: {fileID: 0}
+    - target: {fileID: 4375273331625676091, guid: b56030b2efa3e3645a59c1f51a94381e, type: 3}
+      propertyPath: m_LookAt
+      value: 
+      objectReference: {fileID: 6327590518792108853}
+    - target: {fileID: 4386369997529022272, guid: b56030b2efa3e3645a59c1f51a94381e, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.92238265
+      objectReference: {fileID: 0}
+    - target: {fileID: 4386369997529022272, guid: b56030b2efa3e3645a59c1f51a94381e, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.09313713
+      objectReference: {fileID: 0}
+    - target: {fileID: 4386369997529022272, guid: b56030b2efa3e3645a59c1f51a94381e, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.37298438
+      objectReference: {fileID: 0}
+    - target: {fileID: 4386369997529022272, guid: b56030b2efa3e3645a59c1f51a94381e, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.037661914
+      objectReference: {fileID: 0}
+    - target: {fileID: 5851492603061450053, guid: b56030b2efa3e3645a59c1f51a94381e, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.92515707
+      objectReference: {fileID: 0}
+    - target: {fileID: 5851492603061450053, guid: b56030b2efa3e3645a59c1f51a94381e, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.059570163
+      objectReference: {fileID: 0}
+    - target: {fileID: 5851492603061450053, guid: b56030b2efa3e3645a59c1f51a94381e, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.3741063
+      objectReference: {fileID: 0}
+    - target: {fileID: 5851492603061450053, guid: b56030b2efa3e3645a59c1f51a94381e, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.02408842
+      objectReference: {fileID: 0}
     - target: {fileID: 6327590518903119386, guid: b56030b2efa3e3645a59c1f51a94381e, type: 3}
       propertyPath: m_LocalPosition.x
       value: -30.61
@@ -2689,6 +2756,34 @@ PrefabInstance:
       propertyPath: field of view
       value: 40
       objectReference: {fileID: 0}
+    - target: {fileID: 7001940745069580845, guid: b56030b2efa3e3645a59c1f51a94381e, type: 3}
+      propertyPath: m_LookAt
+      value: 
+      objectReference: {fileID: 6327590518792108853}
+    - target: {fileID: 7126150092069622997, guid: b56030b2efa3e3645a59c1f51a94381e, type: 3}
+      propertyPath: m_BindingMode
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 7437261555650495007, guid: b56030b2efa3e3645a59c1f51a94381e, type: 3}
+      propertyPath: m_LookAt
+      value: 
+      objectReference: {fileID: 6327590518792108853}
+    - target: {fileID: 7729037715623602856, guid: b56030b2efa3e3645a59c1f51a94381e, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.9239205
+      objectReference: {fileID: 0}
+    - target: {fileID: 7729037715623602856, guid: b56030b2efa3e3645a59c1f51a94381e, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.07638845
+      objectReference: {fileID: 0}
+    - target: {fileID: 7729037715623602856, guid: b56030b2efa3e3645a59c1f51a94381e, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.37360626
+      objectReference: {fileID: 0}
+    - target: {fileID: 7729037715623602856, guid: b56030b2efa3e3645a59c1f51a94381e, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.03088924
+      objectReference: {fileID: 0}
     - target: {fileID: 8758483644825994178, guid: b56030b2efa3e3645a59c1f51a94381e, type: 3}
       propertyPath: m_LocalPosition.x
       value: -446.0105
@@ -2703,11 +2798,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8758483644825994178, guid: b56030b2efa3e3645a59c1f51a94381e, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 1
+      value: 0.92515707
       objectReference: {fileID: 0}
     - target: {fileID: 8758483644825994178, guid: b56030b2efa3e3645a59c1f51a94381e, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0
+      value: -0.059570167
+      objectReference: {fileID: 0}
+    - target: {fileID: 8758483644825994178, guid: b56030b2efa3e3645a59c1f51a94381e, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.3741063
+      objectReference: {fileID: 0}
+    - target: {fileID: 8758483644825994178, guid: b56030b2efa3e3645a59c1f51a94381e, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.02408842
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:
@@ -8187,6 +8290,14 @@ PrefabInstance:
       value: "Ol\xE1, eu estava de passagem quando vi essa vila aqui no meio desse
         deserto!"
       objectReference: {fileID: 0}
+    - target: {fileID: 956892653354290638, guid: 8e5426f31220e5d49a78a2c951829cf1, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 9.42
+      objectReference: {fileID: 0}
+    - target: {fileID: 1986265022216974061, guid: 8e5426f31220e5d49a78a2c951829cf1, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5073713782977828226, guid: 8e5426f31220e5d49a78a2c951829cf1, type: 3}
       propertyPath: m_LocalPosition.x
       value: -26.983843
@@ -8231,6 +8342,14 @@ PrefabInstance:
       propertyPath: targetLocationsContainer
       value: 
       objectReference: {fileID: 1281655890}
+    - target: {fileID: 7961439258198472110, guid: 8e5426f31220e5d49a78a2c951829cf1, type: 3}
+      propertyPath: m_fontSize
+      value: 18
+      objectReference: {fileID: 0}
+    - target: {fileID: 7961439258198472110, guid: 8e5426f31220e5d49a78a2c951829cf1, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 18
+      objectReference: {fileID: 0}
     - target: {fileID: 8262932823816721777, guid: 8e5426f31220e5d49a78a2c951829cf1, type: 3}
       propertyPath: m_Name
       value: Npc (2)
@@ -8238,7 +8357,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1986265022216974061, guid: 8e5426f31220e5d49a78a2c951829cf1, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
   m_SourcePrefab: {fileID: 100100000, guid: 8e5426f31220e5d49a78a2c951829cf1, type: 3}
 --- !u!4 &1162903851 stripped
 Transform:
@@ -9641,6 +9763,14 @@ PrefabInstance:
       value: Humm... Todas essas runas espalhadas pela vila, eu me pergunto se elas
         tem algum significado!
       objectReference: {fileID: 0}
+    - target: {fileID: 956892653354290638, guid: 8e5426f31220e5d49a78a2c951829cf1, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 9.42
+      objectReference: {fileID: 0}
+    - target: {fileID: 1986265022216974061, guid: 8e5426f31220e5d49a78a2c951829cf1, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5073713782977828226, guid: 8e5426f31220e5d49a78a2c951829cf1, type: 3}
       propertyPath: m_LocalPosition.x
       value: -30.043844
@@ -9685,6 +9815,14 @@ PrefabInstance:
       propertyPath: targetLocationsContainer
       value: 
       objectReference: {fileID: 881375310}
+    - target: {fileID: 7961439258198472110, guid: 8e5426f31220e5d49a78a2c951829cf1, type: 3}
+      propertyPath: m_fontSize
+      value: 18
+      objectReference: {fileID: 0}
+    - target: {fileID: 7961439258198472110, guid: 8e5426f31220e5d49a78a2c951829cf1, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 18
+      objectReference: {fileID: 0}
     - target: {fileID: 8262932823816721777, guid: 8e5426f31220e5d49a78a2c951829cf1, type: 3}
       propertyPath: m_Name
       value: Npc
@@ -9692,7 +9830,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1986265022216974061, guid: 8e5426f31220e5d49a78a2c951829cf1, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
   m_SourcePrefab: {fileID: 100100000, guid: 8e5426f31220e5d49a78a2c951829cf1, type: 3}
 --- !u!1001 &1336701162
 PrefabInstance:
@@ -21633,6 +21774,10 @@ PrefabInstance:
     - target: {fileID: 2494606214404974976, guid: ffab52f6bb237784e8060e427d1be18d, type: 3}
       propertyPath: m_IsActive
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7066747235466354281, guid: ffab52f6bb237784e8060e427d1be18d, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8014871936313847321, guid: ffab52f6bb237784e8060e427d1be18d, type: 3}
       propertyPath: m_LocalPosition.x
