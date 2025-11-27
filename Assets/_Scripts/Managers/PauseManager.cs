@@ -20,6 +20,8 @@ public class PauseManager : Singleton<PauseManager>
     public void PauseGame()
     {
         //Debug.Log("GAME PAUSE");
+        Cursor.lockState = CursorLockMode.Confined;
+        Cursor.visible = true;
 
         isGamePaused = true;
         Time.timeScale = 0;
@@ -27,6 +29,9 @@ public class PauseManager : Singleton<PauseManager>
 
     public void UnpauseGame()
     {
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
+
         isGamePaused = false;
         pauseScreen.SetActive(false);
         Time.timeScale = 1;

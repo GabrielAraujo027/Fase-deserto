@@ -50,11 +50,13 @@ public class PlayerInteract : MonoBehaviour
             {
                 selectedInteractable = interactable;
                 selectedDistance = Vector3.Distance(interactable.transform.position, transform.position);
+                selectedInteractable.isSelected = true;
                 continue;
             }
 
             float newDist = Vector3.Distance(interactable.transform.position, transform.position);
             selectedDistance = Vector3.Distance(selectedInteractable.transform.position, transform.position);
+
 
             //Debug.Log(newDist + interactable.name + "   <<<<<   " + selectedInteractable.name + selectedDistance + "  === " + (newDist < selectedDistance));
 
@@ -66,6 +68,8 @@ public class PlayerInteract : MonoBehaviour
 
                 selectedInteractable = interactable;
                 selectedDistance = newDist;
+
+                Debug.Log("selectedInteractable  " + selectedInteractable.isSelected);
             }
         }
     }

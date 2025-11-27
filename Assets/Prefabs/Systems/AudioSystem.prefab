@@ -44,7 +44,39 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cbcfb2ecea481bd4fbfc64dc6fca140d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sounds: []
+  sounds:
+  - name: MenuConfirm
+    clip: {fileID: 8300000, guid: c5cb2ac29e89dbf43a9b644caaad45e6, type: 3}
+    volume: 1
+    minPitch: 0.95
+    maxPitch: 1.05
+    loop: 0
+    type: 1
+    source: {fileID: 0}
+  - name: "Intera\xE7\xE3o"
+    clip: {fileID: 8300000, guid: c458b6714dab015479d507b21fd2cead, type: 3}
+    volume: 1
+    minPitch: 0.95
+    maxPitch: 1.05
+    loop: 0
+    type: 1
+    source: {fileID: 0}
+  - name: coleta
+    clip: {fileID: 8300000, guid: b7f8695cf65a4f24eb37544298821146, type: 3}
+    volume: 1
+    minPitch: 0.95
+    maxPitch: 1.05
+    loop: 0
+    type: 1
+    source: {fileID: 0}
+  - name: musica
+    clip: {fileID: 8300000, guid: 5d2a1483d92c3f84abcaeb8caff5ebe6, type: 3}
+    volume: 1
+    minPitch: 0.95
+    maxPitch: 1.05
+    loop: 0
+    type: 0
+    source: {fileID: 0}
   mainVolume: 1
   musicVolume: 0.3
   effectsVolume: 1

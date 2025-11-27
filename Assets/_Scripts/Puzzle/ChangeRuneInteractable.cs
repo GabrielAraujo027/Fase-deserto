@@ -27,7 +27,8 @@ public class ChangeRuneInteractable : Interactable
     {
         if (isPuzzleComplete)
             return;
-        
+
+        AudioManager.Instance.Play("Interação");
         puzzle.ChangeRune(runeIndex, runeChange);
     }
 }

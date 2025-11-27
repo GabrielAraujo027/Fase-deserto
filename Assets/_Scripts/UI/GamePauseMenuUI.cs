@@ -37,7 +37,7 @@ public class GamePauseMenuUI : MonoBehaviour
     public void OnMainMenuButtonClick()
     {
         pauseManager.UnpauseGame();
-        SceneManager.LoadScene(0);
+        SceneManager.LoadScene(mainMenuSceneName);
         AudioManager.Instance.Play("MenuConfirm");
     }
     public void OnReturnButtonClick()

@@ -14,6 +14,7 @@ public class Dialogue : Interactable
         }
 
 
+        AudioManager.Instance.Play("Interação");
         DialogueManager.Instance.StartDialogue(dialogueLines[Random.Range(0, dialogueLines.Length)]);
     }
 

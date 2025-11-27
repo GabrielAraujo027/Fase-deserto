@@ -60,6 +60,11 @@ public class AudioManager : PersistentSingleton<AudioManager>
         UpdateVolumes();
     }
 
+    private void Start()
+    {
+        Play("musica");
+    }
+
     public void Play(string name)
     {
         Sound sound = GetSound(name);
